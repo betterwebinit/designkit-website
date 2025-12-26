@@ -1,0 +1,172 @@
+{% comment %}
+  GitHub section component with Shadcn UI styling
+{% endcomment %}
+
+<section class="relative py-24 md:py-32 bg-muted/30" id="github" data-section-index="4">
+  <div class="container px-4 mx-auto">
+    <div class="max-w-2xl mx-auto mb-16 text-center">
+      <h2 class="text-4xl font-bold tracking-tight mb-4">Open Source</h2>
+      <p class="text-xl text-muted-foreground">DesignKit is completely open source and free to use. Contribute on GitHub.</p>
+    </div>
+    
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <!-- GitHub Stats -->
+      <div class="space-y-8">
+        <div class="space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold">MIT Licensed</h3>
+              <p class="text-muted-foreground">Free to use in personal and commercial projects.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-4">
+            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6">
+                <path d="m18 16 4-4-4-4"></path>
+                <path d="m6 8-4 4 4 4"></path>
+                <path d="m14.5 4-5 16"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold">Developer Friendly</h3>
+              <p class="text-muted-foreground">Well-documented code with regular updates and improvements.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-4">
+            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                <path d="M7.5 12h9"></path>
+                <path d="M11 16.5v-9"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold">Active Community</h3>
+              <p class="text-muted-foreground">Join a growing community of developers building with DesignKit.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex flex-wrap gap-4">
+          {% include components/atoms/button.html 
+            text="Star on GitHub" 
+            url=site.repository 
+            variant="primary" 
+            size="lg"
+            target="_blank"
+            rel="noopener noreferrer"
+            classes="" %}
+          
+          {% include components/atoms/button.html 
+            text="View Documentation" 
+            url="/docs" 
+            variant="outline" 
+            size="lg"
+            classes="" %}
+        </div>
+      </div>
+      
+      <!-- GitHub Card -->
+      <div class="relative rounded-xl overflow-hidden border shadow-sm bg-card">
+        <div class="p-6 space-y-4">
+          <!-- Repository Header -->
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <div>
+              <h3 class="text-lg font-semibold">designkit/designkit</h3>
+              <p class="text-sm text-muted-foreground">A beautiful UI component library built with Tailwind CSS 4 and Shadcn UI</p>
+            </div>
+          </div>
+          
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-4 py-3 border-t border-b">
+            <div class="flex items-center gap-1 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"></path>
+              </svg>
+              <span>3.2k stars</span>
+            </div>
+            
+            <div class="flex items-center gap-1 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7.01l.01 -.011"></path>
+                <path d="M11 7.01l.01 -.011"></path>
+                <path d="M15 7.01l.01 -.011"></path>
+                <path d="M7 11.01l.01 -.011"></path>
+                <path d="M11 11.01l.01 -.011"></path>
+                <path d="M15 11.01l.01 -.011"></path>
+                <path d="M7 15.01l.01 -.011"></path>
+                <path d="M11 15.01l.01 -.011"></path>
+                <path d="M15 15.01l.01 -.011"></path>
+                <path d="M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"></path>
+              </svg>
+              <span>520 forks</span>
+            </div>
+            
+            <div class="flex items-center gap-1 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>75 contributors</span>
+            </div>
+            
+            <div class="flex items-center gap-1 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h10"></path>
+                <path d="M9 4v16"></path>
+                <path d="M12 9h10"></path>
+                <path d="M19 4v16"></path>
+              </svg>
+              <span>MIT license</span>
+            </div>
+          </div>
+          
+          <!-- Recent Commits -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-medium">Recent Commits</h4>
+            
+            <div class="space-y-3">
+              <div class="text-sm rounded-md p-3 bg-muted/50 hover:bg-muted transition-colors">
+                <div class="flex justify-between mb-1">
+                  <span class="font-medium">Add accordion component</span>
+                  <span class="text-xs text-muted-foreground">2 days ago</span>
+                </div>
+                <p class="text-muted-foreground text-xs">Implemented accessible accordion component with keyboard navigation</p>
+              </div>
+              
+              <div class="text-sm rounded-md p-3 bg-muted/50 hover:bg-muted transition-colors">
+                <div class="flex justify-between mb-1">
+                  <span class="font-medium">Update Tailwind to v4</span>
+                  <span class="text-xs text-muted-foreground">4 days ago</span>
+                </div>
+                <p class="text-muted-foreground text-xs">Updated all components to work with Tailwind CSS 4</p>
+              </div>
+              
+              <div class="text-sm rounded-md p-3 bg-muted/50 hover:bg-muted transition-colors">
+                <div class="flex justify-between mb-1">
+                  <span class="font-medium">Fix dark mode toggle</span>
+                  <span class="text-xs text-muted-foreground">1 week ago</span>
+                </div>
+                <p class="text-muted-foreground text-xs">Fixed issue with dark mode toggle in nested components</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 

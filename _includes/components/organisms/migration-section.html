@@ -1,0 +1,67 @@
+{% comment %}
+  Migration section component with Shadcn UI styling
+{% endcomment %}
+
+<section class="relative py-24 md:py-32 bg-background" id="migration" data-section-index="4">
+  <div class="container px-4 mx-auto">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold tracking-tight mb-4">Seamless Migration</h2>
+        <p class="text-xl text-muted-foreground">Easily transition from other component libraries with our migration tools and guides.</p>
+      </div>
+      
+      <div class="bg-card rounded-lg overflow-hidden border shadow-lg p-8">
+        <div class="space-y-8">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Tailwind Components</h3>
+              <p class="text-muted-foreground">Convert existing Tailwind components with our automatic migration tool.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m2 12 5 5 5-5"></path><path d="m22 12-5-5-5 5"></path></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Material UI</h3>
+              <p class="text-muted-foreground">Step-by-step migration guide for transitioning from Material UI.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-5 0v-15A2.5 2.5 0 0 1 9.5 2Z"></path><path d="M16.5 9a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-5 0v-8A2.5 2.5 0 0 1 16.5 9Z"></path></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Chakra UI</h3>
+              <p class="text-muted-foreground">Component mapping and theming equivalents for Chakra UI users.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z"></path><line x1="16" x2="2" y1="8" y2="22"></line><line x1="17.5" x2="9" y1="15" y2="15"></line></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Custom Components</h3>
+              <p class="text-muted-foreground">Utilities to help you integrate your existing custom components.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-10 text-center">
+        {% include components/atoms/button.html 
+          text="Read Migration Guides" 
+          url="/docs/migration" 
+          variant="outline" 
+          size="lg"
+          classes="mx-auto" %}
+      </div>
+    </div>
+  </div>
+</section> 

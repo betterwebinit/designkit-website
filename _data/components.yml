@@ -1,0 +1,174 @@
+- name: Button
+  tagName: sl-button
+  status: stable
+  since: 1.0.0
+  path: components/button.js
+  summary: Buttons represent actions that are available to the user.
+  slots:
+    - name: ""
+      description: The button's content.
+    - name: prefix
+      description: Used to prepend an icon or similar element to the button.
+    - name: suffix
+      description: Used to append an icon or similar element to the button.
+  properties:
+    - name: variant
+      attribute: variant
+      description: The button's variant.
+      type:
+        text: "default | primary | success | neutral | warning | danger | text"
+      default: default
+    - name: size
+      attribute: size
+      description: The button's size.
+      type:
+        text: "small | medium | large"
+      default: medium
+    - name: caret
+      attribute: caret
+      description: When set, a caret will be shown to indicate that the button triggers a dropdown.
+      type:
+        text: boolean
+      default: false
+    - name: disabled
+      attribute: disabled
+      description: Disables the button.
+      type:
+        text: boolean
+      default: false
+    - name: loading
+      attribute: loading
+      description: Draws the button in a loading state.
+      type:
+        text: boolean
+      default: false
+    - name: outline
+      attribute: outline
+      description: Draws an outlined button.
+      type:
+        text: boolean
+      default: false
+    - name: pill
+      attribute: pill
+      description: Draws a pill-style button with rounded edges.
+      type:
+        text: boolean
+      default: false
+    - name: circle
+      attribute: circle
+      description: Draws a circle button.
+      type:
+        text: boolean
+      default: false
+    - name: type
+      attribute: type
+      description: The button's type.
+      type:
+        text: "button | submit | reset"
+      default: button
+    - name: name
+      attribute: name
+      description: The button's name.
+      type:
+        text: string
+      default: ""
+    - name: value
+      attribute: value
+      description: The button's value.
+      type:
+        text: string
+      default: ""
+    - name: form
+      attribute: form
+      description: Sets the submit button's form name.
+      type:
+        text: string
+      default: ""
+  events:
+    - name: sl-blur
+      description: Emitted when the button loses focus.
+      reactName: onSlBlur
+      type:
+        text: Event
+    - name: sl-focus
+      description: Emitted when the button gains focus.
+      reactName: onSlFocus
+      type:
+        text: Event
+  methods:
+    - name: click
+      description: Simulates a click on the button.
+      parameters: []
+    - name: blur
+      description: Removes focus from the button.
+      parameters: []
+    - name: focus
+      description: Sets focus on the button.
+      parameters:
+        - name: options
+          type:
+            text: FocusOptions
+      
+- name: Alert
+  tagName: sl-alert
+  status: stable
+  since: 1.0.0
+  path: components/alert.js
+  summary: Alerts are used to display important messages inline or as toast notifications.
+  slots:
+    - name: ""
+      description: The alert's content.
+    - name: icon
+      description: An icon to show in the alert.
+  properties:
+    - name: variant
+      attribute: variant
+      description: The alert's variant.
+      type:
+        text: "primary | success | neutral | warning | danger"
+      default: primary
+    - name: open
+      attribute: open
+      description: Indicates whether or not the alert is open. You can use this in lieu of the show/hide methods.
+      type:
+        text: boolean
+      default: false
+    - name: closable
+      attribute: closable
+      description: Enables a close button that allows the user to dismiss the alert.
+      type:
+        text: boolean
+      default: false
+    - name: duration
+      attribute: duration
+      description: The length of time, in milliseconds, the alert will show before closing itself. If the user interacts with the alert before it closes (e.g. moves the mouse over it), the timer will restart. Defaults to `Infinity`, meaning the alert will not close on its own.
+      type:
+        text: number
+      default: Infinity
+  events:
+    - name: sl-show
+      description: Emitted when the alert opens.
+      reactName: onSlShow
+      type:
+        text: Event
+    - name: sl-after-show
+      description: Emitted after the alert opens and all animations are complete.
+      reactName: onSlAfterShow
+      type:
+        text: Event
+    - name: sl-hide
+      description: Emitted when the alert closes.
+      reactName: onSlHide
+      type:
+        text: Event
+    - name: sl-after-hide
+      description: Emitted after the alert closes and all animations are complete.
+      reactName: onSlAfterHide
+      type:
+        text: Event
+  methods:
+    - name: show
+      description: Shows the alert.
+      parameters: []
+    - name: hide
+      description: Hides the alert 

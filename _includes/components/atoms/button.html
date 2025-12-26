@@ -1,0 +1,88 @@
+{% comment %}
+Button component with Shadcn UI styling and optional Shoelace integration
+Parameters:
+- text: Button text
+- url: URL to link to
+- variant: primary, secondary, outline, ghost, destructive, or link (default: primary)
+- size: default, sm, lg, or icon (default: default)
+- classes: Additional CSS classes
+- disabled: Whether the button is disabled (default: false)
+- shoelace: Whether to use Shoelace button (default: false)
+{% endcomment %}
+
+{% if include.shoelace %}
+  <!-- Shoelace Button Implementation -->
+  {% assign sl_variant = "primary" %}
+  {% assign sl_size = "medium" %}
+  
+  {% case include.variant %}
+    {% when "secondary" %}
+      {% assign sl_variant = "neutral" %}
+    {% when "outline" %}
+      {% assign sl_variant = "outline" %}
+    {% when "ghost" %}
+      {% assign sl_variant = "text" %}
+    {% when "link" %}
+      {% assign sl_variant = "text" %}
+    {% when "destructive" %}
+      {% assign sl_variant = "danger" %}
+    {% when "primary" %}
+      {% assign sl_variant = "primary" %}
+    {% else %}
+      {% assign sl_variant = "primary" %}
+  {% endcase %}
+  
+  {% case include.size %}
+    {% when "sm" %}
+      {% assign sl_size = "small" %}
+    {% when "lg" %}
+      {% assign sl_size = "large" %}
+    {% else %}
+      {% assign sl_size = "medium" %}
+  {% endcase %}
+  
+  <sl-button href="{{ include.url }}" variant="{{ sl_variant }}" size="{{ sl_size }}" class="{{ include.classes }}"
+    {% if include.disabled %}disabled{% endif %}
+    {% if include.target %}target="{{ include.target }}"{% endif %}
+    {% if include.rel %}rel="{{ include.rel }}"{% endif %}>
+    {{ include.text }}
+  </sl-button>
+{% else %}
+  <!-- Tailwind/Shadcn Button Implementation -->
+  {% assign variant_classes = "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" %}
+
+  {% case include.variant %}
+    {% when "secondary" %}
+      {% assign variant_classes = variant_classes | append: " bg-secondary text-secondary-foreground hover:bg-secondary/90" %}
+    {% when "outline" %}
+      {% assign variant_classes = variant_classes | append: " border-2 border-accent/70 bg-background hover:bg-accent hover:text-accent-foreground text-accent" %}
+    {% when "ghost" %}
+      {% assign variant_classes = variant_classes | append: " text-primary hover:bg-accent/20 hover:text-accent" %}
+    {% when "link" %}
+      {% assign variant_classes = variant_classes | append: " text-accent underline-offset-4 hover:underline" %}
+    {% when "destructive" %}
+      {% assign variant_classes = variant_classes | append: " bg-destructive text-destructive-foreground hover:bg-destructive/90" %}
+    {% when "primary" %}
+      {% assign variant_classes = variant_classes | append: " bg-primary text-white hover:bg-primary/90" %}
+    {% else %}
+      {% assign variant_classes = variant_classes | append: " bg-accent text-white hover:bg-accent/90" %}
+  {% endcase %}
+
+  {% case include.size %}
+    {% when "sm" %}
+      {% assign size_classes = "h-9 px-3 rounded-md" %}
+    {% when "lg" %}
+      {% assign size_classes = "h-11 px-8 rounded-md" %}
+    {% when "icon" %}
+      {% assign size_classes = "h-10 w-10" %}
+    {% else %}
+      {% assign size_classes = "h-10 px-4 py-2" %}
+  {% endcase %}
+
+  <a href="{{ include.url }}" class="{{ variant_classes }} {{ size_classes }} {{ include.classes }}"
+     {% if include.disabled %}disabled{% endif %}
+     {% if include.target %}target="{{ include.target }}"{% endif %}
+     {% if include.rel %}rel="{{ include.rel }}"{% endif %}>
+    {{ include.text }}
+  </a>
+{% endif %} 

@@ -1,0 +1,95 @@
+---
+version: 0.1.0
+name: DesignKit • A Shoelace Hard Fork with Tailwind Integration
+description: A powerful hard fork of Shoelace that integrates Tailwind CSS and Shadcn UI design patterns
+url: https://designkit.org
+repository: https://github.com/designkit/designkit
+site_branch: main
+timezone: America/Los_Angeles
+twitter:
+  username: designkitui
+logo: "/img/logo-2x.png"
+google_analytics_id: UA-XXXXXXXX-X
+google_site_verification: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+cloudinary_url: https://res.cloudinary.com/designkit/image/upload/f_auto,q_auto,w_404
+css_framework: tailwind
+tailwind:
+  version: 4
+  colors:
+    primary: "#0F172A"
+    primary-dark: "#020617"
+    primary-light: "#334155"
+    accent: "#06B6D4"
+collections:
+  docs:
+    permalink: "/:collection/:path/"
+    output: true
+  posts:
+    permalink: "/news/:year/:month/:day/:title/"
+    output: true
+  tutorials:
+    permalink: "/:collection/:path/"
+    output: true
+  frameworks:
+    permalink: "/:collection/:path/"
+    output: true
+  components:
+    permalink: "/:collection/:path/"
+    output: true
+defaults:
+- scope:
+    path: _docs
+    type: docs
+  values:
+    layout: docs
+- scope:
+    path: _posts
+    type: posts
+  values:
+    layout: news_item
+- scope:
+    path: _tutorials
+    type: tutorials
+  values:
+    layout: tutorials
+- scope:
+    path: _frameworks
+    type: frameworks
+  values:
+    layout: docs
+- scope:
+    path: _components
+    type: components
+  values:
+    layout: component
+- scope:
+    path: ''
+  values:
+    image: "/img/designkit-og.png"
+future: true
+plugins:
+- jekyll-avatar
+- jekyll-feed
+- jekyll-mentions
+- jekyll-redirect-from
+- jekyll-seo-tag
+- jekyll-sitemap
+- jemoji
+feed:
+  categories:
+  - release
+sass:
+  style: compressed
+strict_front_matter: true
+exclude:
+- icomoon-selection.json
+- readme.md
+- rustyll-website/
+threads: auto
+incremental: true
+cache:
+  strategy: aggressive
+  duration: 3600
+parallel: true
+cdndir: dist
+shoelace_version: 2.4.0 

@@ -1,0 +1,168 @@
+{% comment %}
+  Themes section component with Shadcn UI styling
+{% endcomment %}
+
+<section class="relative py-24 md:py-32 bg-background" id="themes" data-section-index="3">
+  <div class="container px-4 mx-auto">
+    <div class="max-w-2xl mx-auto mb-16 text-center">
+      <h2 class="text-4xl font-bold tracking-tight mb-4">Beautiful Themes</h2>
+      <p class="text-xl text-muted-foreground">Seamlessly switch between light and dark modes or create custom themes.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <!-- Light Theme Card -->
+      <div class="relative rounded-xl overflow-hidden border shadow-sm bg-white">
+        <div class="absolute top-4 right-4 z-10">
+          <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-white text-primary border-muted">
+            Light Theme
+          </div>
+        </div>
+        
+        <!-- Theme Preview -->
+        <div class="p-6">
+          <div class="space-y-4">
+            <!-- Buttons -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-900 mb-2">Buttons</p>
+              <div class="flex flex-wrap gap-2">
+                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-[#06B6D4] text-white hover:bg-[#06B6D4]/90 h-10 px-4 py-2">
+                  Primary
+                </button>
+                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-200 text-gray-900 hover:bg-gray-300 h-10 px-4 py-2">
+                  Secondary
+                </button>
+                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white hover:bg-gray-100 h-10 px-4 py-2">
+                  Outline
+                </button>
+              </div>
+            </div>
+            
+            <!-- Form Elements -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-900 mb-2">Form Elements</p>
+              <div class="space-y-3">
+                <div class="relative">
+                  <input type="text" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" placeholder="Email address" value="hello@example.com">
+                </div>
+                <div class="flex items-center space-x-2">
+                  <div class="h-4 w-4 rounded border border-gray-300 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-[#06B6D4]">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-900">
+                    Accept terms
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Cards -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-900 mb-2">Cards</p>
+              <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <h4 class="text-base font-semibold text-gray-900">Card Title</h4>
+                <p class="text-sm text-gray-600 mt-1">This is a sample card with some example content.</p>
+              </div>
+            </div>
+            
+            <!-- Colors -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-900 mb-2">Colors</p>
+              <div class="flex flex-wrap gap-2">
+                <div class="w-10 h-10 rounded-full bg-[#06B6D4]"></div>
+                <div class="w-10 h-10 rounded-full bg-gray-200"></div>
+                <div class="w-10 h-10 rounded-full bg-white border border-gray-300"></div>
+                <div class="w-10 h-10 rounded-full bg-red-500"></div>
+                <div class="w-10 h-10 rounded-full bg-green-500"></div>
+                <div class="w-10 h-10 rounded-full bg-yellow-500"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Dark Theme Card -->
+      <div class="relative rounded-xl overflow-hidden border shadow-sm bg-gray-950">
+        <div class="absolute top-4 right-4 z-10">
+          <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-gray-900 text-gray-200 border-gray-800">
+            Dark Theme
+          </div>
+        </div>
+        
+        <!-- Theme Preview -->
+        <div class="p-6">
+          <div class="space-y-4">
+            <!-- Buttons -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-200 mb-2">Buttons</p>
+              <div class="flex flex-wrap gap-2">
+                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-[#06B6D4] text-white hover:bg-[#06B6D4]/90 h-10 px-4 py-2">
+                  Primary
+                </button>
+                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-800 text-gray-200 hover:bg-gray-700 h-10 px-4 py-2">
+                  Secondary
+                </button>
+                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-700 bg-gray-950 hover:bg-gray-900 h-10 px-4 py-2 text-gray-200">
+                  Outline
+                </button>
+              </div>
+            </div>
+            
+            <!-- Form Elements -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-200 mb-2">Form Elements</p>
+              <div class="space-y-3">
+                <div class="relative">
+                  <input type="text" class="flex h-10 w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-gray-200" placeholder="Email address" value="hello@example.com">
+                </div>
+                <div class="flex items-center space-x-2">
+                  <div class="h-4 w-4 rounded border border-gray-700 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-[#06B6D4]">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-200">
+                    Accept terms
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Cards -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-200 mb-2">Cards</p>
+              <div class="rounded-lg border border-gray-800 bg-gray-900 p-4 shadow-sm">
+                <h4 class="text-base font-semibold text-gray-100">Card Title</h4>
+                <p class="text-sm text-gray-400 mt-1">This is a sample card with some example content.</p>
+              </div>
+            </div>
+            
+            <!-- Colors -->
+            <div class="space-y-2">
+              <p class="text-sm font-medium text-gray-200 mb-2">Colors</p>
+              <div class="flex flex-wrap gap-2">
+                <div class="w-10 h-10 rounded-full bg-[#06B6D4]"></div>
+                <div class="w-10 h-10 rounded-full bg-gray-800"></div>
+                <div class="w-10 h-10 rounded-full bg-gray-900 border border-gray-700"></div>
+                <div class="w-10 h-10 rounded-full bg-red-500"></div>
+                <div class="w-10 h-10 rounded-full bg-green-500"></div>
+                <div class="w-10 h-10 rounded-full bg-yellow-500"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-16 text-center">
+      <p class="text-muted-foreground mb-4">Customize every aspect of your UI with our simple theme system</p>
+      {% include components/atoms/button.html 
+        text="Explore Theme Options" 
+        url="/docs/themes" 
+        variant="outline" 
+        size="lg"
+        classes="mx-auto" %}
+    </div>
+  </div>
+</section> 

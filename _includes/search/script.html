@@ -1,0 +1,26 @@
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    if (!searchInput) return;
+    
+    // Simple implementation - will be expanded with actual search functionality
+    searchInput.addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      console.log('Search query:', query);
+      
+      // In a real implementation, this would search through content and show results
+      // For now, we'll just log the search query
+    });
+    
+    // Handle search form submission
+    searchInput.closest('form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const query = searchInput.value.toLowerCase();
+      
+      if (query.length > 0) {
+        // In a real implementation, this would navigate to search results
+        console.log('Submitted search for:', query);
+      }
+    });
+  });
+</script> 

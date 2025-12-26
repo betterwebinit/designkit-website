@@ -1,0 +1,132 @@
+{% comment %}
+  Hero section component - Enhanced with Shadcn UI styling and Shoelace integration
+{% endcomment %}
+
+<section class="relative py-24 md:py-32 overflow-hidden bg-background" data-section-index="1">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col lg:flex-row items-center gap-12">
+      <div class="lg:w-1/2">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-secondary-500">DesignKit</span>
+          <span class="block">Web Components + Tailwind</span>
+        </h1>
+        
+        <p class="text-xl md:text-2xl mb-8 text-muted-foreground">
+          A powerful library of framework-agnostic web components with seamless Tailwind CSS integration.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/docs/getting-started/installation" class="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground shadow px-6 py-3 font-medium hover:bg-primary/90">
+            Get Started
+          </a>
+          <a href="/components/overview" class="inline-flex items-center justify-center rounded-md border border-input bg-background shadow-sm px-6 py-3 font-medium hover:bg-accent hover:text-accent-foreground">
+            Browse Components
+          </a>
+        </div>
+      </div>
+      
+      <div class="lg:w-1/2 relative">
+        <div class="rounded-lg bg-gradient-to-br from-primary-100 to-secondary-100 dark:from-primary-950/50 dark:to-secondary-950/50 p-6 shadow-xl">
+          <pre class="language-html rounded-md bg-background p-4 overflow-x-auto"><code>&lt;sl-button class="bg-primary-500 hover:bg-primary-600 text-white"&gt;
+  Click me
+&lt;/sl-button&gt;
+
+&lt;sl-card class="max-w-md mx-auto shadow-lg"&gt;
+  &lt;div slot="header" class="flex items-center gap-2"&gt;
+    &lt;sl-icon name="info-circle"&gt;&lt;/sl-icon&gt;
+    &lt;h3 class="text-lg font-medium"&gt;Card Title&lt;/h3&gt;
+  &lt;/div&gt;
+  
+  &lt;p&gt;This is the main content of the card.&lt;/p&gt;
+  
+  &lt;div slot="footer" class="flex justify-end"&gt;
+    &lt;sl-button variant="primary"&gt;Action&lt;/sl-button&gt;
+  &lt;/div&gt;
+&lt;/sl-card&gt;</code></pre>
+        </div>
+        
+        <!-- Abstract shapes decoration -->
+        <div class="absolute -z-10 -top-10 -right-10 w-64 h-64 bg-primary-200/50 dark:bg-primary-900/20 rounded-full blur-3xl"></div>
+        <div class="absolute -z-10 -bottom-10 -left-10 w-64 h-64 bg-secondary-200/50 dark:bg-secondary-900/20 rounded-full blur-3xl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes ping-slow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+@keyframes scroll-indicator {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.5; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeIn 0.5s ease-out forwards, translateUp 0.5s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes translateUp {
+  0% { transform: translateY(20px); }
+  100% { transform: translateY(0); }
+}
+
+.radial-glow {
+  background: radial-gradient(circle at center, hsla(195, 100%, 35%, 0.25) 0%, transparent 70%);
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+/* Custom styles for Shoelace components */
+sl-card.card-overview {
+  max-width: 100%;
+  border-radius: var(--sl-border-radius-large);
+  border: 1px solid var(--sl-color-neutral-200);
+}
+
+sl-card::part(base) {
+  background-color: var(--sl-color-neutral-0);
+}
+
+sl-card::part(header) {
+  border-bottom: 1px solid var(--sl-color-neutral-200);
+}
+
+sl-card::part(footer) {
+  border-top: 1px solid var(--sl-color-neutral-200);
+  text-align: right;
+}
+
+sl-badge {
+  --sl-color-primary-600: #0090B3;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.25rem;
+}
+</style> 

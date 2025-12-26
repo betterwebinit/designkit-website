@@ -1,0 +1,56 @@
+---
+layout: default
+sidebar: true
+---
+
+<div class="prose prose-slate dark:prose-invert lg:prose-lg max-w-3xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold mb-4">{{ page.title }}</h1>
+    
+    {% if page.description %}
+      <p class="text-xl text-muted-foreground">{{ page.description }}</p>
+    {% endif %}
+    
+    <div class="flex items-center mt-4 text-sm text-muted-foreground">
+      <span>{{ page.date | date: "%B %d, %Y" }}</span>
+      {% if page.author %}
+        <span class="mx-2">•</span>
+        <span>{{ page.author }}</span>
+      {% endif %}
+      {% if page.category %}
+        <span class="mx-2">•</span>
+        <span>{{ page.category }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {{ content }}
+  
+  <div class="mt-12 pt-6 border-t">
+    <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center">
+      <div class="mb-4 sm:mb-0">
+        <h3 class="text-lg font-semibold mb-2">Share this tutorial</h3>
+        <div class="flex space-x-4">
+          <a href="https://twitter.com/intent/tweet?url={{ site.url }}{{ page.url }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer" class="text-muted-foreground hover:text-foreground">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ site.url }}{{ page.url }}&title={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer" class="text-muted-foreground hover:text-foreground">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="text-lg font-semibold mb-2">Related Tutorials</h3>
+        <ul class="space-y-2">
+          {% assign related_posts = site.tutorials | where_exp: "item", "item.url != page.url" | sample: 3 %}
+          {% for post in related_posts %}
+            <li>
+              <a href="{{ post.url }}" class="text-accent hover:underline">{{ post.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,27 @@
+---
+layout: default
+---
+
+<div class="flex flex-col items-center justify-center min-h-[70vh] px-4 py-16 text-center">
+  <div class="max-w-md">
+    <h1 class="text-6xl font-bold mb-4">{{ page.title }}</h1>
+    
+    <div class="mb-8 text-lg text-muted-foreground">
+      {{ content }}
+    </div>
+    
+    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center">
+      {% include components/atoms/button.html 
+        text="Back to Home" 
+        url="/" 
+        variant="default" 
+        size="lg" %}
+        
+      {% include components/atoms/button.html 
+        text="View Documentation" 
+        url="/docs" 
+        variant="outline" 
+        size="lg" %}
+    </div>
+  </div>
+</div> 

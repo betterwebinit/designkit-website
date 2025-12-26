@@ -1,0 +1,328 @@
+---
+layout: default
+---
+
+{% assign component = site.data.components | where: "tagName", page.tag | first %}
+
+<!-- Determine the badge variant -->
+{% if component.status == 'stable' %}
+  {% assign badgeVariant = 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' %}
+{% elsif component.status == 'experimental' %}
+  {% assign badgeVariant = 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300' %}
+{% elsif component.status == 'planned' %}
+  {% assign badgeVariant = 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300' %}
+{% elsif component.status == 'deprecated' %}
+  {% assign badgeVariant = 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300' %}
+{% else %}
+  {% assign badgeVariant = 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300' %}
+{% endif %}
+
+<!-- Component Header -->
+<header class="mb-10">
+  <h1 class="text-3xl font-bold mb-2">{{ component.name }}</h1>
+
+  <div class="font-mono text-sm bg-gray-100 dark:bg-gray-800 px-3 py-2 rounded mb-4 inline-block">
+    &lt;{{ component.tagName }}&gt; | {{ component.name }}
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium {{ badgeVariant }}">
+      Since {{component.since | default: '?' }}
+    </span>
+    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium {{ badgeVariant }} capitalize">
+      {{ component.status }}
+    </span>
+  </div>
+</header>
+
+{% if component.summary %}
+<p class="text-lg mb-8 text-gray-700 dark:text-gray-300">
+  {{ component.summary | markdownify }}
+</p>
+{% endif %}
+
+<!-- Markdown content -->
+{{ content }}
+
+<!-- Importing -->
+<h2 class="text-2xl font-bold mt-12 mb-4">Importing</h2>
+<p class="mb-4">
+  If you're using the autoloader or the traditional loader, you can ignore this section. Otherwise, feel free to use
+  any of the following snippets to <a href="/getting-started/installation#cherry-picking" class="text-primary-600 hover:underline dark:text-primary-400">cherry pick</a> this component.
+</p>
+
+<div class="mb-8">
+  <div class="border-b border-gray-200 dark:border-gray-700 mb-4">
+    <nav class="flex -mb-px space-x-8" aria-label="Tabs">
+      <button class="text-primary-600 border-primary-600 dark:text-primary-400 dark:border-primary-400 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm" data-tab="script">
+        Script
+      </button>
+      <button class="text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-600 whitespace-nowrap py-2 px-1 border-b-2 border-transparent font-medium text-sm" data-tab="import">
+        Import
+      </button>
+      <button class="text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-600 whitespace-nowrap py-2 px-1 border-b-2 border-transparent font-medium text-sm" data-tab="bundler">
+        Bundler
+      </button>
+      <button class="text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-600 whitespace-nowrap py-2 px-1 border-b-2 border-transparent font-medium text-sm" data-tab="react">
+        React
+      </button>
+    </nav>
+  </div>
+  
+  <div class="tab-content" id="script-content">
+    <p class="mb-2">
+      To import this component from <a href="https://www.jsdelivr.com/package/npm/@shoelace-style/shoelace" class="text-primary-600 hover:underline dark:text-primary-400">the CDN</a>
+      using a script tag:
+    </p>
+    <pre class="language-html bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto"><code>&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@{{ site.version }}/{{ site.cdndir }}/{{ component.path }}&quot;&gt;&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="tab-content hidden" id="import-content">
+    <p class="mb-2">
+      To import this component from <a href="https://www.jsdelivr.com/package/npm/@shoelace-style/shoelace" class="text-primary-600 hover:underline dark:text-primary-400">the CDN</a>
+      using a JavaScript import:
+    </p>
+    <pre class="language-js bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto"><code>import 'https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@{{ site.version }}/{{ site.cdndir }}/{{ component.path }}';</code></pre>
+  </div>
+
+  <div class="tab-content hidden" id="bundler-content">
+    <p class="mb-2">
+      To import this component using <a href="{{ '/getting-started/installation#bundling' | relative_url }}" class="text-primary-600 hover:underline dark:text-primary-400">a bundler</a>:
+    </p>
+    <pre class="language-js bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto"><code>import '@shoelace-style/shoelace/{{ site.npmdir }}/{{ component.path }}';</code></pre>
+  </div>
+
+  <div class="tab-content hidden" id="react-content">
+    <p class="mb-2">
+      To import this component as a <a href="/frameworks/react" class="text-primary-600 hover:underline dark:text-primary-400">React component</a>:
+    </p>
+    <pre class="language-js bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto"><code>import {{ component.name }} from '@shoelace-style/shoelace/{{ site.npmdir }}/react/{{ component.tagName | remove: 'sl-' }}';</code></pre>
+  </div>
+</div>
+
+<!-- Slots -->
+{% if component.slots.size > 0 %}
+  <h2 class="text-2xl font-bold mt-12 mb-4">Slots</h2>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border-collapse mb-6">
+      <thead>
+        <tr>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Name</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Description</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+        {% for slot in component.slots %}
+          <tr>
+            <td class="py-4 px-4 align-top whitespace-nowrap">
+              {% if slot.name %}
+                <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono">{{ slot.name }}</code>
+              {% else %}
+                <span class="text-gray-500 dark:text-gray-400">(default)</span>
+              {% endif %}
+            </td>
+            <td class="py-4 px-4">{{ slot.description | markdownify }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p><em>Learn more about <a href="{{ '/getting-started/usage#slots' | relative_url }}" class="text-primary-600 hover:underline dark:text-primary-400">using slots</a>.</em></p>
+{% endif %}
+
+<!-- Properties -->
+{% if component.properties.size > 0 %}
+  <h2 class="text-2xl font-bold mt-12 mb-4">Properties</h2>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border-collapse mb-6">
+      <thead>
+        <tr>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Name</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Description</th>
+          <th class="text-center py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Reflects</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Type</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Default</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+        {% for prop in component.properties %}
+          <tr>
+            <td class="py-4 px-4 align-top">
+              <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono whitespace-nowrap">{{ prop.name }}</code>
+              {% if prop.attribute != blank %}
+                {% if prop.attribute != prop.name %}
+                  <br>
+                  <div class="mt-1 group relative inline-block">
+                    <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs font-mono text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                      {{ prop.attribute }}
+                    </code>
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity bg-gray-800 text-sm text-white rounded-md py-1 px-2 absolute left-0 -bottom-1 transform translate-y-full pointer-events-none z-10">
+                      This attribute is different from its property
+                    </div>
+                  </div>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td class="py-4 px-4">
+              {{ prop.description | markdownify }}
+            </td>
+            <td class="py-4 px-4 text-center">
+              {% if prop.reflects %}
+                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              {% endif %}
+            </td>
+            <td class="py-4 px-4">
+              {% if prop.type.text %}
+                <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono">{{ prop.type.text | strip | markdownify }}</code>
+              {% else %}
+                <span class="text-gray-500 dark:text-gray-400">-</span>
+              {% endif %}
+            </td>
+            <td class="py-4 px-4">
+              {% if prop.default %}
+                <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono">{{ prop.default | markdownify }}</code>
+              {% else %}
+                <span class="text-gray-500 dark:text-gray-400">-</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        <tr>
+          <td class="py-4 px-4 align-top">
+            <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono whitespace-nowrap">updateComplete</code>
+          </td>
+          <td class="py-4 px-4">
+            A read-only promise that resolves when the component has
+            <a href="/getting-started/usage?#component-rendering-and-updating" class="text-primary-600 hover:underline dark:text-primary-400">finished updating</a>.
+          </td>
+          <td class="py-4 px-4"></td>
+          <td class="py-4 px-4"></td>
+          <td class="py-4 px-4"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><em>Learn more about <a href="{{ '/getting-started/usage#attributes-and-properties' | relative_url }}" class="text-primary-600 hover:underline dark:text-primary-400">attributes and properties</a>.</em></p>
+{% endif %}
+
+<!-- Events -->
+{% if component.events.size > 0 %}
+  <h2 class="text-2xl font-bold mt-12 mb-4">Events</h2>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border-collapse mb-6">
+      <thead>
+        <tr>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Name</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">React Event</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Description</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Event Detail</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+        {% for event in component.events %}
+          <tr>
+            <td class="py-4 px-4 align-top">
+              <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono whitespace-nowrap">{{ event.name }}</code>
+            </td>
+            <td class="py-4 px-4 align-top">
+              <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono whitespace-nowrap">{{ event.reactName }}</code>
+            </td>
+            <td class="py-4 px-4">{{ event.description | markdownify }}</td>
+            <td class="py-4 px-4">
+              {% if event.type.text %}
+                <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono">{{ event.type.text | strip }}</code>
+              {% else %}
+                <span class="text-gray-500 dark:text-gray-400">-</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p><em>Learn more about <a href="{{ '/getting-started/usage#events' | relative_url }}" class="text-primary-600 hover:underline dark:text-primary-400">events</a>.</em></p>
+{% endif %}
+
+<!-- Methods -->
+{% if component.methods.size > 0 %}
+  <h2 class="text-2xl font-bold mt-12 mb-4">Methods</h2>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border-collapse mb-6">
+      <thead>
+        <tr>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Name</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Description</th>
+          <th class="text-left py-3 px-4 bg-gray-100 dark:bg-gray-800 font-semibold text-gray-900 dark:text-white">Arguments</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+        {% for method in component.methods %}
+          <tr>
+            <td class="py-4 px-4 align-top">
+              <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono whitespace-nowrap">{{ method.name }}()</code>
+            </td>
+            <td class="py-4 px-4">{{ method.description | markdownify }}</td>
+            <td class="py-4 px-4">
+              {% if method.parameters.size > 0 %}
+                <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono">
+                  {% for param in method.parameters %}
+                    {{ param.name }}: {{ param.type.text | strip }}{% if forloop.last == false %},{% endif %}
+                  {% endfor %}
+                </code>
+              {% else %}
+                <span class="text-gray-500 dark:text-gray-400">-</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p><em>Learn more about <a href="{{ '/getting-started/usage#methods' | relative_url }}" class="text-primary-600 hover:underline dark:text-primary-400">methods</a>.</em></p>
+{% endif %}
+
+<script>
+  // Simple tabs functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabButtons = document.querySelectorAll('[data-tab]');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    function setActiveTab(tabId) {
+      // Hide all tab contents
+      tabContents.forEach(content => {
+        content.classList.add('hidden');
+      });
+      
+      // Show the selected tab content
+      document.getElementById(`${tabId}-content`).classList.remove('hidden');
+      
+      // Update button styles
+      tabButtons.forEach(button => {
+        if (button.dataset.tab === tabId) {
+          button.classList.remove('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300', 'border-transparent');
+          button.classList.add('text-primary-600', 'border-primary-600', 'dark:text-primary-400', 'dark:border-primary-400');
+        } else {
+          button.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300', 'border-transparent');
+          button.classList.remove('text-primary-600', 'border-primary-600', 'dark:text-primary-400', 'dark:border-primary-400');
+        }
+      });
+    }
+    
+    // Add click handlers
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        setActiveTab(button.dataset.tab);
+      });
+    });
+  });
+</script> 

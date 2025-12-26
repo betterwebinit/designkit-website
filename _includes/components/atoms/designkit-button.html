@@ -1,0 +1,104 @@
+{% comment %}
+  DesignKit Button - Unified component that combines Shadcn and Shoelace
+  Parameters:
+  - text: Button text
+  - url: URL to link to (optional)
+  - variant: primary, secondary, outline, ghost, destructive, or link
+  - size: sm, md, lg
+  - classes: Additional CSS classes
+  - disabled: Whether the button is disabled
+  - icon: Icon name (Shoelace icon library)
+  - iconPosition: left or right
+  - loading: Show loading state
+  - onclick: JavaScript onclick handler
+{% endcomment %}
+
+{% assign component_classes = "designkit-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" %}
+
+{% case include.variant %}
+  {% when "secondary" %}
+    {% assign variant_classes = component_classes | append: " bg-secondary text-secondary-foreground hover:bg-secondary/90" %}
+  {% when "outline" %}
+    {% assign variant_classes = variant_classes | append: " border-2 border-accent/70 bg-background hover:bg-accent hover:text-accent-foreground text-accent" %}
+  {% when "ghost" %}
+    {% assign variant_classes = component_classes | append: " text-primary hover:bg-accent/20 hover:text-accent" %}
+  {% when "link" %}
+    {% assign variant_classes = component_classes | append: " text-accent underline-offset-4 hover:underline" %}
+  {% when "destructive" %}
+    {% assign variant_classes = component_classes | append: " bg-destructive text-destructive-foreground hover:bg-destructive/90" %}
+  {% when "primary" %}
+    {% assign variant_classes = component_classes | append: " bg-primary text-white hover:bg-primary/90" %}
+  {% else %}
+    {% assign variant_classes = component_classes | append: " bg-accent text-white hover:bg-accent/90" %}
+{% endcase %}
+
+{% case include.size %}
+  {% when "sm" %}
+    {% assign size_classes = "h-9 px-3 rounded-md text-xs" %}
+  {% when "lg" %}
+    {% assign size_classes = "h-11 px-8 rounded-md text-base" %}
+  {% else %}
+    {% assign size_classes = "h-10 px-4 py-2" %}
+{% endcase %}
+
+{% if include.loading %}
+  {% assign loading_classes = "relative !text-transparent" %}
+  {% assign loader_html = '<sl-spinner class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4" style="--track-width: 2px;"></sl-spinner>' %}
+{% else %}
+  {% assign loading_classes = "" %}
+  {% assign loader_html = "" %}
+{% endif %}
+
+{% if include.url %}
+<a href="{{ include.url }}" 
+   class="{{ variant_classes }} {{ size_classes }} {{ include.classes }} {{ loading_classes }}"
+   {% if include.disabled %}aria-disabled="true"{% endif %}
+   {% if include.target %}target="{{ include.target }}"{% endif %}
+   {% if include.rel %}rel="{{ include.rel }}"{% endif %}
+   {% if include.onclick %}onclick="{{ include.onclick }}"{% endif %}>
+  {% if include.icon and include.iconPosition != "right" %}
+    <sl-icon name="{{ include.icon }}" class="mr-2 -ml-1 h-4 w-4"></sl-icon>
+  {% endif %}
+  
+  {{ include.text }}
+  
+  {% if include.icon and include.iconPosition == "right" %}
+    <sl-icon name="{{ include.icon }}" class="ml-2 -mr-1 h-4 w-4"></sl-icon>
+  {% endif %}
+  
+  {{ loader_html }}
+</a>
+{% else %}
+<button type="button" 
+        class="{{ variant_classes }} {{ size_classes }} {{ include.classes }} {{ loading_classes }}"
+        {% if include.disabled %}disabled{% endif %}
+        {% if include.onclick %}onclick="{{ include.onclick }}"{% endif %}>
+  {% if include.icon and include.iconPosition != "right" %}
+    <sl-icon name="{{ include.icon }}" class="mr-2 -ml-1 h-4 w-4"></sl-icon>
+  {% endif %}
+  
+  {{ include.text }}
+  
+  {% if include.icon and include.iconPosition == "right" %}
+    <sl-icon name="{{ include.icon }}" class="ml-2 -mr-1 h-4 w-4"></sl-icon>
+  {% endif %}
+  
+  {{ loader_html }}
+</button>
+{% endif %}
+
+<style>
+  /* Custom styles to harmonize Shadcn and Shoelace */
+  .designkit-btn sl-icon::part(base) {
+    display: inline-flex;
+    height: 1em;
+    width: 1em;
+    vertical-align: middle;
+  }
+  
+  .designkit-btn sl-spinner::part(base) {
+    --indicator-color: currentColor;
+    --track-color: rgba(255, 255, 255, 0.2);
+    font-size: inherit;
+  }
+</style> 

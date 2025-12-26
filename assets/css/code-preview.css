@@ -1,0 +1,79 @@
+.code-preview {
+  margin: 2rem 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.code-preview-example {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.dark .code-preview-example {
+  background-color: #1a202c;
+  border-color: #2d3748;
+}
+
+.code-preview-code {
+  margin: 0;
+  padding: 0;
+}
+
+.code-preview-code pre {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0;
+  background-color: #f7fafc;
+  overflow-x: auto;
+}
+
+.dark .code-preview-code pre {
+  background-color: #2d3748;
+}
+
+.code-preview-code code {
+  font-family: "JetBrains Mono", "Courier New", Courier, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Botões de cópia, mostrar HTML, etc. */
+.code-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem;
+  background-color: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dark .code-preview-actions {
+  background-color: #2d3748;
+  border-color: #4a5568;
+}
+
+.code-preview-actions button {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.25rem;
+  background-color: #ffffff;
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dark .code-preview-actions button {
+  background-color: #1a202c;
+  border-color: #4a5568;
+  color: #e2e8f0;
+}
+
+.code-preview-actions button:hover {
+  background-color: #edf2f7;
+}
+
+.dark .code-preview-actions button:hover {
+  background-color: #2d3748;
+} 

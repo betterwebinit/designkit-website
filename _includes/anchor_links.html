@@ -1,0 +1,55 @@
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Select all headings in the main content
+    const headings = document.querySelectorAll('h2, h3, h4, h5, h6');
+    
+    headings.forEach(function(heading) {
+      // Skip headings that already have IDs
+      if (heading.id) {
+        addAnchor(heading);
+        return;
+      }
+      
+      // Create an ID from the heading text
+      const id = heading.textContent
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-');
+      
+      // Set the ID on the heading
+      heading.id = id;
+      
+      // Add the anchor link
+      addAnchor(heading);
+    });
+    
+    function addAnchor(heading) {
+      // Create the anchor element
+      const anchor = document.createElement('a');
+      anchor.className = 'anchor-link';
+      anchor.href = '#' + heading.id;
+      anchor.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="inline-block ml-2 opacity-0 group-hover:opacity-100 transition-opacity"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      
+      // Add a class to the heading for hover effect
+      heading.classList.add('group');
+      
+      // Append the anchor to the heading
+      heading.appendChild(anchor);
+    }
+  });
+</script>
+
+<style>
+  .anchor-link {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  h2:hover .anchor-link,
+  h3:hover .anchor-link,
+  h4:hover .anchor-link,
+  h5:hover .anchor-link,
+  h6:hover .anchor-link {
+    visibility: visible;
+  }
+</style> 

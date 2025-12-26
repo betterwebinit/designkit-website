@@ -1,0 +1,90 @@
+{% comment %}
+  Terminal section component with Shadcn UI styling
+{% endcomment %}
+
+<section class="relative py-24 md:py-32 bg-background" id="cli" data-section-index="3">
+  <div class="container px-4 mx-auto">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold tracking-tight mb-4">Powerful CLI</h2>
+        <p class="text-xl text-muted-foreground">Build your UI components quickly with our intuitive command-line interface.</p>
+      </div>
+      
+      <div class="bg-black rounded-lg overflow-hidden border border-gray-800 shadow-2xl">
+        <!-- Terminal Header -->
+        <div class="flex items-center h-8 bg-gray-900 px-4">
+          <div class="flex space-x-1.5">
+            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+          </div>
+          <div class="text-gray-400 text-xs mx-auto font-mono">~/projects/my-app</div>
+        </div>
+        
+        <!-- Terminal Content -->
+        <div class="p-4 font-mono text-sm text-gray-300 space-y-4">
+          <div class="flex">
+            <span class="text-accent mr-2">$</span>
+            <span class="typing-animation">npm create designkit@latest</span>
+          </div>
+          
+          <div class="text-gray-400 pl-4">
+            <p>✓ Creating a new DesignKit project...</p>
+            <p>? What would you like to name your project? <span class="text-white">my-app</span></p>
+            <p>? Which framework do you want to use? <span class="text-white">React</span></p>
+            <p>? Would you like to use TypeScript? <span class="text-white">Yes</span></p>
+            <p>? Would you like to install dependencies? <span class="text-white">Yes</span></p>
+            <p>? Which package manager would you like to use? <span class="text-white">npm</span></p>
+          </div>
+          
+          <div class="text-green-400 pl-4">
+            <p>✓ Project created successfully!</p>
+            <p>✓ Dependencies installed!</p>
+            <p>✓ Configuration files created!</p>
+          </div>
+          
+          <div class="pl-4 text-gray-400">
+            <p>Now you can navigate to your project and start the development server:</p>
+          </div>
+          
+          <div class="flex">
+            <span class="text-accent mr-2">$</span>
+            <span class="typing-animation">cd my-app</span>
+          </div>
+          
+          <div class="flex">
+            <span class="text-accent mr-2">$</span>
+            <span class="typing-animation">npm run dev</span>
+          </div>
+          
+          <div class="text-gray-400 pl-4">
+            <p>Starting development server...</p>
+            <p>Server running at <span class="text-accent underline">http://localhost:3000</span></p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-10 text-center">
+        {% include components/atoms/button.html 
+          text="Read CLI Documentation" 
+          url="/docs/cli" 
+          variant="outline" 
+          size="lg"
+          classes="mx-auto" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+.typing-animation {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3s steps(30, end);
+}
+</style> 
